@@ -1,0 +1,84 @@
+{
+  "name": "theia-product-icon-theme",
+  "version": "1.0.0",
+  "description": "Standalone Eclipse Theia extension adding VS Code Product Icon Theme (contributes.productIconThemes) support",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "theia-extension",
+    "eclipse-theia",
+    "theia-ide",
+    "vscode",
+    "product-icon-theme",
+    "icons",
+    "codicons"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muammereroglu/theia-product-icon-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/muammereroglu/theia-product-icon-theme/issues"
+  },
+  "homepage": "https://github.com/muammereroglu/theia-product-icon-theme#readme",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "lib",
+    "!lib/**/*.spec.*",
+    "src",
+    "!src/**/*.spec.*",
+    "README.md",
+    "LICENSE"
+  ],
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/product-icon-theme-frontend-module",
+      "backend": "lib/node/product-icon-theme-backend-module"
+    }
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./lib/*.json": "./lib/*.json",
+    "./lib/*.js": "./lib/*.js",
+    "./lib/*": "./lib/*.js",
+    "./*": "./*"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  },
+  "peerDependencies": {
+    "@theia/core": ">=1.78.0-next.0",
+    "@theia/filesystem": ">=1.78.0-next.0",
+    "@theia/monaco-editor-core": ">=1.90.0",
+    "@theia/plugin-ext": ">=1.78.0-next.0"
+  },
+  "peerDependenciesMeta": {
+    "@theia/monaco-editor-core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@theia/core": "1.78.0-next.47",
+    "@theia/filesystem": "1.78.0-next.47",
+    "@theia/monaco-editor-core": "1.108.201",
+    "@theia/plugin-ext": "1.78.0-next.47",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.39.0",
+    "mocha": "^11.8.0",
+    "rimraf": "^6.0.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0"
+  },
+  "scripts": {
+    "clean": "rimraf lib tsconfig.tsbuildinfo",
+    "build": "tsc -b",
+    "watch": "tsc -b -w",
+    "test": "mocha \"lib/**/*.spec.js\"",
+    "lint": "eslint src",
+    "prepare": "tsc -b",
+    "prepublishOnly": "npm run clean && npm run build && npm test && npm run lint"
+  }
+}
